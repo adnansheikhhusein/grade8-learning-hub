@@ -1,104 +1,66 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grade 8 Learning Hub</title>
+    <title>Quiz Center - Grade 8 Hub</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="quiz-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
-<body>
+<body class="quiz-body">
 
-<!-- NAVBAR -->
-<header class="header">
-    <div class="container">
-        <h1 class="logo">Grade 8 Learning Hub</h1>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About App</a></li>
-                <li><a href="#developer">Developer</a></li>
-                <li><a href="#subjects">Subjects</a></li>
-            </ul>
-            <div class="hamburger">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
-            </div>
-        </nav>
+<header class="quiz-header">
+    <div class="quiz-container header-flex">
+        <button class="back-btn" onclick="location.href='../index.html'">
+            <i class="fas fa-arrow-left"></i> <span>Home</span>
+        </button>
+        <div class="user-badge">
+            <i class="fas fa-user-circle"></i> <span id="full-user-name">Student</span>
+        </div>
     </div>
 </header>
 
-<!-- HOME SECTION -->
-<section id="home" class="section home-section fade-in">
-    <div class="home-content">
-        <h2>Welcome to Grade 8 Learning Hub</h2>
-        <p>Explore quizzes, PDFs, and national exam past papers easily!</p>
-    </div>
-</section>
+<main class="quiz-container">
+    <section class="section quiz-intro fade-in">
+        <h1 class="main-title">Quiz Center</h1>
+        <p class="subtitle">Choose a subject to begin your practice exam</p>
+    </section>
 
-<!-- SUBJECTS SECTION -->
- <br>
-<section id="user-welcome" class="section fade-in" style="padding: 1rem;">
-    <div class="container">
-        <h2 style="color: var(--primary); font-size: 1.8rem;">
-            Welcome, <span id="full-user-name" style="text-decoration: underline;">Guest</span>!
-        </h2>
-    </div>
-</section>
-
-<!-- ABOUT APP SECTION -->
-<section id="about" class="section about-section fade-in">
-    <h2>About This App</h2>
-    <p>This app helps Grade 8 students by providing quizzes, curriculum books (PDFs), and national exam past papers. Simple, fast, and student-friendly.</p>
-</section>
-
-<!-- DEVELOPER SECTION -->
-<section id="developer" class="section developer-section fade-in">
-    <div class="container">
-        <h2>Developer</h2>
-        <div class="developer-profile">
-            <div class="developer-image">
-                <img src="images/developerImage.jpg" alt="Adnan Hussein Omar">
+    <section class="subjects-section fade-in">
+        <div class="subjects-container">
+            <div class="subject-card quiz-card" onclick="location.href='Carabi/index.html'">
+                <i class="fas fa-book"></i><p>Carabi</p>
             </div>
-            <h3>Adnan Hussein Omar</h3>
-            <p>Developed for Grade 8 Students</p>
+            <div class="subject-card quiz-card" onclick="location.href='Tarbiyo/index.html'">
+                <i class="fas fa-pray"></i><p>Tarbiyo</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='Somali/index.html'">
+                <i class="fas fa-globe-africa"></i><p>Somali</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='English/index.html'">
+                <i class="fas fa-language"></i><p>English</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='Xisaab/index.html'">
+                <i class="fas fa-calculator"></i><p>Xisaab</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='Cilmi-bulsho/index.html'">
+                <i class="fas fa-users"></i><p>Cilmi Bulsho</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='Saynis/index.html'">
+                <i class="fas fa-flask"></i><p>Saynis</p>
+            </div>
+            <div class="subject-card quiz-card" onclick="location.href='Technology/index.html'">
+                <i class="fas fa-microchip"></i><p>Teknoloji</p>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+</main>
 
-
-
-<section id="subjects" class="section subjects-section fade-in">
-    <h2>Learning Materials</h2>
-    <div class="subjects-container">
-        <div class="subject-card" onclick="location.href='buugaagta/index.html'">
-            <i class="fas fa-file-pdf"></i>
-            <p>Maadooyinka PDF</p>
-        </div>
-        <div class="subject-card" onclick="location.href='suaalo-jawaabo/index.html'">
-            <i class="fas fa-comments"></i>
-            <p>Maadooyinka Su'aalo iyo Jawaabo</p>
-        </div>
-        <div class="subject-card" onclick="location.href='imtixaan-dowlad-pdf/index.html'">
-            <i class="fas fa-university"></i>
-            <p>Imtixaanaadka Dowladda (PDF)</p>
-        </div>
-        <div class="subject-card" onclick="location.href='quiz/index.html'">
-            <i class="fas fa-stopwatch"></i>
-            <p>Quiz (Imtixaan is tijaabin)</p>
-        </div>
-        <div class="subject-card" onclick="location.href='Past-Exams/index.html'">
-            <i class="fas fa-edit"></i>
-            <p>Imtixaanaadka dowladda (Tijaabo)</p>
-        </div>
-    </div>
-</section>
-<!-- FOOTER -->
 <footer class="footer">
     <p>© All rights reserved – Adnan Hussein Omar</p>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="protect.js"></script>
 </body>
 </html>
