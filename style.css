@@ -1,0 +1,313 @@
+/* ===============================
+ROOT VARIABLES – COLOR SYSTEM
+================================ */
+:root {
+    --primary: #5f27cd;
+    --secondary: #10ac84;
+    --purple: #341f97;
+    --blue: #1dd1a1;
+    --pink: #ff6b6b;
+
+    --text-main: #2d3436;
+    --text-soft: #636e72;
+
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.35);
+
+    --card-bg: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.85),
+        rgba(245,247,250,0.85)
+    );
+
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-strong: 0 25px 55px rgba(0,0,0,0.22);
+}
+
+/* ===============================
+BODY – ANIMATED BACKGROUND
+================================ */
+.quiz-body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+
+    background: linear-gradient(
+        120deg,
+        #f1f2f6,
+        #dff9fb,
+        #c7ecee,
+        #f6e58d
+    );
+    background-size: 400% 400%;
+    animation: bgFlow 18s ease infinite;
+}
+
+@keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+CONTAINER
+================================ */
+.quiz-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* ===============================
+HEADER – MORE SPACE (FIXED)
+================================ */
+.quiz-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    padding: 22px 0; /* ✅ MORE TOP & BOTTOM SPACE */
+
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===============================
+HOME BUTTON – TALLER & STRONGER
+================================ */
+.back-btn {
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    color: #fff;
+    border: none;
+
+    padding: 14px 30px;   /* ✅ MORE HEIGHT */
+    min-height: 48px;     /* ✅ FEELS SOLID */
+
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: 0 12px 30px rgba(95, 39, 205, 0.45);
+    transition: all 0.4s ease;
+}
+
+.back-btn:hover {
+    transform: translateX(-6px) scale(1.08);
+    box-shadow: 0 18px 40px rgba(95, 39, 205, 0.65);
+}
+
+/* ===============================
+USER BADGE
+================================ */
+.user-badge {
+    background: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    color: var(--text-main);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: var(--shadow-soft);
+}
+
+.user-badge i {
+    color: var(--secondary);
+}
+
+/* ===============================
+INTRO SECTION
+================================ */
+.quiz-intro {
+    text-align: center;
+    margin: 70px 0 50px;
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-title {
+    font-size: 3.4rem;
+    font-weight: 900;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--blue),
+        var(--pink),
+        var(--primary)
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleFlow 6s linear infinite;
+}
+
+@keyframes titleFlow {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-soft);
+    font-weight: 500;
+}
+
+/* ===============================
+SUBJECT GRID
+================================ */
+.subjects-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-bottom: 90px;
+}
+
+/* ===============================
+SUBJECT CARDS – NOT PURE WHITE
+================================ */
+.quiz-card {
+    background: var(--card-bg); /* ✅ SOFT GLASS TINT */
+    backdrop-filter: blur(6px);
+
+    border-radius: 22px;
+    padding: 36px 22px;
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+
+    animation: floatCard 5s ease-in-out infinite;
+    transition: all 0.5s ease;
+}
+
+.quiz-card:nth-child(even) {
+    animation-delay: 1.4s;
+}
+
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* GLOW BORDER */
+.quiz-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    background: linear-gradient(
+        120deg,
+        var(--primary),
+        var(--blue),
+        var(--pink)
+    );
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 0;
+}
+
+/* CARD CONTENT */
+.quiz-card i,
+.quiz-card p {
+    position: relative;
+    z-index: 2;
+}
+
+.quiz-card i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: 0.5s;
+}
+
+.quiz-card p {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* ===============================
+HOVER EFFECTS
+================================ */
+.quiz-card:hover {
+    transform: translateY(-18px) scale(1.08);
+    box-shadow: var(--shadow-strong);
+}
+
+.quiz-card:hover::before {
+    opacity: 1;
+}
+
+.quiz-card:hover i,
+.quiz-card:hover p {
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+}
+
+.quiz-card:hover i {
+    transform: scale(1.25) rotate(8deg);
+}
+
+/* ===============================
+FOOTER
+================================ */
+.footer {
+    text-align: center;
+    padding: 26px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* ===============================
+RESPONSIVE
+================================ */
+@media (max-width: 1024px) {
+    .subjects-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .subjects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-title {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .subjects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .back-btn span {
+        display: none;
+    }
+}
