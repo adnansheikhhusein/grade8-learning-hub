@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Learning Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="header">
+    <div class="container">
+        <h1 class="logo">Grade 8 Learning Hub</h1>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About App</a></li>
+                <li><a href="#developer">Developer</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="section home-section fade-in">
+    <div class="home-content">
+        <h2>Welcome to Grade 8 Learning Hub</h2>
+        <p>Explore quizzes, PDFs, and national exam past papers easily!</p>
+    </div>
+</section>
+
+<!-- SUBJECTS SECTION -->
+ <br>
+<section id="user-welcome" class="section fade-in" style="padding: 1rem;">
+    <div class="container">
+        <h2 style="color: var(--primary); font-size: 1.8rem;">
+            Welcome, <span id="full-user-name" style="text-decoration: underline;">Guest</span>!
+        </h2>
+    </div>
+</section>
+
+<!-- ABOUT APP SECTION -->
+<section id="about" class="section about-section fade-in">
+    <h2>About This App</h2>
+    <p>This app helps Grade 8 students by providing quizzes, curriculum books (PDFs), and national exam past papers. Simple, fast, and student-friendly.</p>
+</section>
+
+<!-- DEVELOPER SECTION -->
+<section id="developer" class="section developer-section fade-in">
+    <div class="container">
+        <h2>Developer</h2>
+        <div class="developer-profile">
+            <div class="developer-image">
+                <img src="images/developerImage.jpg" alt="Adnan Hussein Omar">
+            </div>
+            <h3>Adnan Hussein Omar</h3>
+            <p>Developed for Grade 8 Students</p>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="subjects" class="section subjects-section fade-in">
+    <h2>Learning Materials</h2>
+    <div class="subjects-container">
+        <div class="subject-card" onclick="location.href='buugaagta/index.html'">
+            <i class="fas fa-file-pdf"></i>
+            <p>Maadooyinka PDF</p>
+        </div>
+        <div class="subject-card" onclick="location.href='suaalo-jawaabo/index.html'">
+            <i class="fas fa-comments"></i>
+            <p>Maadooyinka Su'aalo iyo Jawaabo</p>
+        </div>
+        <div class="subject-card" onclick="location.href='imtixaan-dowlad-pdf/index.html'">
+            <i class="fas fa-university"></i>
+            <p>Imtixaanaadka Dowladda (PDF)</p>
+        </div>
+        <div class="subject-card" onclick="location.href='quiz/index.html'">
+            <i class="fas fa-stopwatch"></i>
+            <p>Quiz (Imtixaan is tijaabin)</p>
+        </div>
+        <div class="subject-card" onclick="location.href='Past-Exams/index.html'">
+            <i class="fas fa-edit"></i>
+            <p>Imtixaanaadka dowladda (Tijaabo)</p>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© All rights reserved – Adnan Hussein Omar</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
